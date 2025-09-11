@@ -1,27 +1,17 @@
-
-
 require('dotenv').config();
-const express = require('express');
-const app = express();
+let express = require('express');
+let app = express();
 
-// Log obligatorio del primer reto
-console.log("Hello World");
-
-// Montar /public como directorio de archivos estáticos
-app.use("/public", express.static(__dirname + "/public"));
-
-// Servir el archivo HTML en la ruta raíz
-app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/views/index.html");
-});
-
-// Servir JSON en la ruta /json
+// Ruta JSON con variable de entorno
 app.get("/json", (req, res) => {
-  res.json({ message: "Hello json" });
+  let response = { "message": "Hello json" };
+  if (process.env.MESSAGE_STYLE === "uppercase") {
+    response.message = response.message.toUpperCase();
+  }
+  res.json(response);
 });
 
 module.exports = app;
-
 
 
 
