@@ -1,11 +1,9 @@
 require('dotenv').config();
 let express = require('express');
-let app = express();
+let app = require('./myApp');  // importa tu app desde myApp.js
 
-// Este es obligatorio para que FCC valide
-let bGround = require('fcc-express-bground');
-bGround(app);
+let port = process.env.PORT || 3000;
 
-console.log("Hello World"); // FCC busca exactamente este log
-
-module.exports = app;
+app.listen(port, () => {
+  console.log(`Node.js listening on port ${port}`);
+});

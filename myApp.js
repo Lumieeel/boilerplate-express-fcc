@@ -1,20 +1,19 @@
+
+
 require('dotenv').config();
 let express = require('express');
 let app = express();
 
-// Ruta JSON con variable de entorno
-app.get("/json", (req, res) => {
-  let response = { "message": "Hello json" };
+// Ejemplo de ruta
+app.get('/json', (req, res) => {
+  let message = "Hello json";
   if (process.env.MESSAGE_STYLE === "uppercase") {
-    response.message = response.message.toUpperCase();
+    message = message.toUpperCase();
   }
-  res.json(response);
+  res.json({ message });
 });
 
+console.log("Hello World");
+
 module.exports = app;
-
-
-
-
-
 
