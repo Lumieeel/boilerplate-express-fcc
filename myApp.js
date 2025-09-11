@@ -1,4 +1,5 @@
 
+
 require('dotenv').config();
 const express = require('express');
 const app = express();
@@ -14,18 +15,12 @@ app.get("/", (req, res) => {
   res.sendFile(__dirname + "/views/index.html");
 });
 
+// Servir JSON en la ruta /json
+app.get("/json", (req, res) => {
+  res.json({ message: "Hello json" });
+});
+
 module.exports = app;
-
-
-
-
-
-
-
-
-
-
-
 
 
 
