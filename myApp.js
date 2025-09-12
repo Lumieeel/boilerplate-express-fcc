@@ -1,14 +1,13 @@
-
 require('dotenv').config();
 let express = require('express');
 let app = express();
 
 app.get("/json", (req, res) => {
-  let response = "Hello json";
+  let message = "Hello json";
   if (process.env.MESSAGE_STYLE === "uppercase") {
-    response = response.toUpperCase();
+    message = message.toUpperCase();
   }
-  res.json({ message: response });
+  res.json({ message: message });
 });
 
 module.exports = app;

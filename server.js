@@ -1,9 +1,6 @@
-require('dotenv').config();
-let express = require('express');
-let app = require('./myApp');  // importa tu app desde myApp.js
-
-let port = process.env.PORT || 3000;
+let app = require("./myApp");
+let port = 3000;
 
 app.listen(port, () => {
-  console.log(`Node.js listening on port ${port}`);
+  console.log("Server is running on port " + port);
 });
