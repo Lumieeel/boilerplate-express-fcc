@@ -1,26 +1,13 @@
 {
-  "name": "fcc-learn-node-with-express",
-  "version": "0.1.0",
-  "description": "FreeCodeCamp Basic Node and Express project",
+  "name": "boilerplate-express-fcc",
+  "version": "1.0.0",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "dotenv": "^16.6.1",
-    "express": "^4.21.2",
-    "fcc-express-bground": "git+https://github.com/freeCodeCamp/fcc-express-bground-pkg.git"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Lumieeel/boilerplate-express-fcc.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Lumieeel/boilerplate-express-fcc/issues"
-  },
-  "homepage": "https://github.com/Lumieeel/boilerplate-express-fcc#readme"
+    "express": "^4.18.2",
+    "dotenv": "^16.0.0",
+    "fcc-express-bground-pkg": "https://github.com/freeCodeCamp/fcc-express-bground-pkg.git"
+  }
 }

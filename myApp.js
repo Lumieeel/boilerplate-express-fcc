@@ -1,5 +1,5 @@
 // myApp.js
-require('dotenv').config(); // carga .env en desarrollo (no hace daño en producción)
+require('dotenv').config(); // carga .env en desarrollo si existe
 const express = require('express');
 const app = express();
 
@@ -9,13 +9,14 @@ app.use((req, res, next) => {
   next();
 });
 
+// Ruta raíz
 app.get('/', (req, res) => {
   res.send('Hello World');
 });
 
+// /json que cambia según MESSAGE_STYLE
 app.get('/json', (req, res) => {
   let message = 'Hello json';
-  // Si MESSAGE_STYLE === 'uppercase' (case-insensitive), respondemos en mayúsculas
   if (process.env.MESSAGE_STYLE && process.env.MESSAGE_STYLE.toLowerCase() === 'uppercase') {
     message = message.toUpperCase();
   }
